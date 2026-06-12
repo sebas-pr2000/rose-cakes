@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rosé Cakes 🐰 — Tortas artesanales</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+  /* ── TOKENS ── */
+  :root {
+    --rosa:       #E8789A;
+    --rosa-claro: #F9C6D8;
+    --rosa-pale:  #FEF0F5;
+    --rosa-deep:  #C45070;
+    --blanco:     #FFFFFF;
+    --marron:     #3D1F1F;
+    --gris-soft:  #F7F7F7;
+    --sombra:     rgba(232,120,154,0.18);
+
+    --font-display: 'Pacifico', cursive;
+    --font-body:    'Nunito', sans-serif;
+
+    --radius-card: 24px;
+    --radius-pill: 999px;
+    --transition:  0.25s ease;
+  }
+
+  /* ── RESET ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    background: var(--rosa-pale);
+    color: var(--marron);
+    overflow-x: hidden;
+  }
+  img { display: block; max-width: 100%; }
+  a { text-decoration: none; color: inherit; }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--rosa-claro);
+    padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-brand {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    color: var(--rosa-deep);
+  }
+  .nav-brand span { font-size: 1.5rem; }
+  .nav-links {
+    display: flex; gap: 6px; list-style: none;
+  }
+  .nav-links a {
+    font-weight: 700; font-size: 0.82rem;
+    padding: 6px 14px; border-radius: var(--radius-pill);
+    color: var(--marron);
+    transition: background var(--transition), color var(--transition);
+    letter-spacing: 0.01em;
+  }
+  .nav-links a:hover {
+    background: var(--rosa-claro); color: var(--rosa-deep);
+  }
+  .nav-cta {
+    background: var(--rosa) !important;
+    color: white !important;
+  }
+  .nav-cta:hover { background: var(--rosa-deep) !important; }
+
+  /* ── HERO ── */
+  #inicio {
+    min-height: 92vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+    padding: 80px 6vw 60px;
+    background:
+      radial-gradient(ellipse 70% 60% at 80% 40%, #fce4ee 0%, transparent 70%),
+      radial-gradient(ellipse 50% 50% at 10% 80%, #fce4ee 0%, transparent 60%),
+      var(--rosa-pale);
+    position: relative;
+    overflow: hidden;
+  }
+  /* Floating bubbles deco */
+  #inicio::before, #inicio::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    background: var(--rosa-claro);
+    opacity: 0.35;
+  }
+  #inicio::before { width: 320px; height: 320px; top: -80px; right: -60px; }
+  #inicio::after  { width: 180px; height: 180px; bottom: 20px; left: -40px; }
+
+  .hero-text { position: relative; z-index: 2; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--rosa-claro); color: var(--rosa-deep);
+    font-weight: 800; font-size: 0.78rem; letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 16px; border-radius: var(--radius-pill);
+    margin-bottom: 20px;
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    line-height: 1.15;
+    color: var(--rosa-deep);
+    margin-bottom: 18px;
+  }
+  .hero-title em {
+    font-style: normal;
+    color: var(--marron);
+  }
+  .hero-sub {
+    font-size: 1.05rem; font-weight: 600;
+    color: #7a4a55; line-height: 1.65;
+    max-width: 420px;
+    margin-bottom: 36px;
+  }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--rosa);
+    color: white; font-weight: 800; font-size: 0.95rem;
+    padding: 14px 28px; border-radius: var(--radius-pill);
+    box-shadow: 0 6px 24px rgba(232,120,154,0.4);
+    transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+  }
+  .btn-primary:hover {
+    background: var(--rosa-deep);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(196,80,112,0.35);
+  }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent;
+    color: var(--rosa-deep); font-weight: 800; font-size: 0.95rem;
+    padding: 13px 26px; border-radius: var(--radius-pill);
+    border: 2.5px solid var(--rosa);
+    transition: background var(--transition), color var(--transition);
+  }
+  .btn-secondary:hover { background: var(--rosa-claro); }
+
+  .hero-visual {
+    position: relative; z-index: 2;
+    display: flex; justify-content: center; align-items: center;
+  }
+  .hero-blob {
+    width: min(420px, 90vw); height: min(420px, 90vw);
+    background: radial-gradient(circle, var(--rosa-claro) 40%, #f9d7e5 100%);
+    border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%;
+    display: flex; align-items: center; justify-content: center;
+    animation: morphBlob 6s ease-in-out infinite;
+    box-shadow: 0 20px 60px var(--sombra);
+  }
+  @keyframes morphBlob {
+    0%,100% { border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%; }
+    33%      { border-radius: 50% 50% 40% 60% / 60% 40% 60% 40%; }
+    66%      { border-radius: 40% 60% 60% 40% / 45% 55% 45% 55%; }
+  }
+  .hero-bunny { font-size: clamp(8rem, 18vw, 14rem); line-height: 1; }
+
+  /* Floating hearts */
+  .floaties {
+    position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  }
+  .floatie {
+    position: absolute;
+    font-size: 1.4rem;
+    animation: floatUp 4s ease-in-out infinite;
+    opacity: 0.7;
+  }
+  @keyframes floatUp {
+    0%,100% { transform: translateY(0) rotate(-5deg); }
+    50%      { transform: translateY(-18px) rotate(5deg); }
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 80px 6vw; }
+  .section-header { text-align: center; margin-bottom: 52px; }
+  .section-tag {
+    display: inline-block;
+    background: var(--rosa-claro); color: var(--rosa-deep);
+    font-weight: 800; font-size: 0.75rem; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 5px 14px;
+    border-radius: var(--radius-pill); margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: var(--rosa-deep); line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  .section-sub {
+    font-size: 1rem; font-weight: 600;
+    color: #7a4a55; max-width: 520px; margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* ── GALERÍA ── */
+  #galeria { background: white; }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .gallery-card {
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    box-shadow: 0 4px 18px var(--sombra);
+    transition: transform var(--transition), box-shadow var(--transition);
+    cursor: pointer;
+    aspect-ratio: 1;
+    background: var(--rosa-pale);
+  }
+  .gallery-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 14px 36px rgba(232,120,154,0.3);
+  }
+  .gallery-card img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  .gallery-card:hover img { transform: scale(1.06); }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(61,31,31,0.85);
+    display: none; align-items: center; justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(6px);
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: min(700px, 90vw);
+    max-height: 85vh;
+    border-radius: var(--radius-card);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+  }
+  .lightbox-close {
+    position: absolute; top: 20px; right: 24px;
+    background: white; border: none; cursor: pointer;
+    width: 44px; height: 44px; border-radius: 50%;
+    font-size: 1.3rem; color: var(--marron);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    transition: background var(--transition);
+  }
+  .lightbox-close:hover { background: var(--rosa-claro); }
+
+  /* ── SABORES ── */
+  #sabores { background: var(--rosa-pale); }
+  .flavors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  .flavor-card {
+    background: white;
+    border-radius: var(--radius-card);
+    padding: 28px 20px 22px;
+    text-align: center;
+    box-shadow: 0 3px 14px var(--sombra);
+    transition: transform var(--transition), box-shadow var(--transition);
+    border: 2px solid transparent;
+  }
+  .flavor-card:hover {
+    transform: translateY(-4px);
+    /* border-color: var(--rosa-claro); */
+    /* box-shadow: 0 10px 28px rgba(232,120,154,0.22); */
+  }
+  .flavor-emoji { font-size: 2.8rem; margin-bottom: 10px; }
+  .flavor-name {
+    font-weight: 800; font-size: 1rem;
+    color: var(--marron); margin-bottom: 6px;
+  }
+  .flavor-desc {
+    font-size: 0.82rem; color: #9e6a78;
+    line-height: 1.5; margin-bottom: 14px;
+  }
+  .flavor-price {
+    display: inline-block;
+    background: var(--rosa);
+    color: white; font-weight: 900; font-size: 0.9rem;
+    padding: 5px 16px; border-radius: var(--radius-pill);
+  }
+  .price-note {
+    text-align: center; margin-top: 28px;
+    font-size: 0.85rem; font-weight: 600; color: #9e6a78;
+  }
+
+  /* ── TAMAÑOS ── */
+  #tamanos { background: white; }
+  .sizes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+    max-width: 900px;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+  .size-card {
+    background: var(--rosa-pale);
+    border-radius: var(--radius-card);
+    padding: 32px 20px 26px;
+    text-align: center;
+    border: 2.5px solid var(--rosa-claro);
+    transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+    position: relative;
+  }
+  .size-card.popular {
+    border-color: var(--rosa);
+    background: white;
+    box-shadow: 0 8px 28px rgba(232,120,154,0.25);
+  }
+  .size-badge {
+    position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+    background: var(--rosa); color: white;
+    font-weight: 900; font-size: 0.7rem; letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 14px; border-radius: var(--radius-pill);
+    white-space: nowrap;
+  }
+  .size-card:hover {
+    transform: translateY(-4px);
+    /* border-color: var(--rosa);
+    box-shadow: 0 12px 32px rgba(232,120,154,0.22); */
+  }
+  .size-icon { font-size: 2.6rem; margin-bottom: 10px; }
+  .size-name {
+    font-family: var(--font-display); font-size: 1.2rem;
+    color: var(--rosa-deep); margin-bottom: 6px;
+  }
+  .size-cm {
+    font-size: 0.8rem; font-weight: 700; color: #9e6a78;
+    margin-bottom: 10px; letter-spacing: 0.03em;
+  }
+  .size-people {
+    font-weight: 800; font-size: 1.05rem; color: var(--marron);
+    margin-bottom: 4px;
+  }
+  .size-people-note {
+    font-size: 0.78rem; color: #b8889a; font-weight: 600;
+  }
+
+  /* ── CÓMO PEDIR ── */
+  #como-pedir { background: var(--rosa-pale); }
+  .steps-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+    max-width: 900px; margin: 0 auto;
+    position: relative;
+  }
+  /* connector line */
+  .steps-row::before {
+    content: '';
+    position: absolute;
+    top: 52px; left: 12%; right: 12%;
+    height: 3px;
+    background: repeating-linear-gradient(90deg, var(--rosa-claro) 0, var(--rosa-claro) 12px, transparent 12px, transparent 20px);
+    z-index: 0;
+  }
+  .step {
+    background: white;
+    border-radius: var(--radius-card);
+    padding: 32px 20px 26px;
+    text-align: center;
+    box-shadow: 0 4px 16px var(--sombra);
+    position: relative; z-index: 1;
+    transition: transform var(--transition);
+  }
+  .step:hover { transform: translateY(-4px); }
+  .step-num {
+    width: 48px; height: 48px;
+    background: var(--rosa);
+    color: white; font-weight: 900; font-size: 1.2rem;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 14px;
+    box-shadow: 0 4px 12px rgba(232,120,154,0.4);
+  }
+  .step-icon { font-size: 2rem; margin-bottom: 10px; }
+  .step-title { font-weight: 900; font-size: 1rem; color: var(--marron); margin-bottom: 8px; }
+  .step-desc { font-size: 0.85rem; color: #9e6a78; line-height: 1.55; font-weight: 600; }
+
+  /* ── CONTACTO ── */
+  #contacto {
+    background: linear-gradient(135deg, var(--rosa-deep) 0%, var(--rosa) 100%);
+    text-align: center;
+    padding: 80px 6vw;
+    position: relative;
+    overflow: hidden;
+  }
+  #contacto::before {
+    content: '🐰';
+    /* content: url('/assets/logo.png'); */
+    position: absolute; font-size: 18rem; opacity: 0.06;
+    top: -40px; right: -60px; line-height: 1;
+    user-select: none; pointer-events: none;
+  }
+  .contacto-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    color: white; margin-bottom: 14px;
+  }
+  .contacto-sub {
+    font-size: 1.05rem; font-weight: 600;
+    color: rgba(255,255,255,0.85); margin-bottom: 36px;
+    max-width: 460px; margin-left: auto; margin-right: auto;
+    line-height: 1.6;
+  }
+  .contacto-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-whatsapp {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: #25D366; color: white;
+    font-weight: 900; font-size: 1rem;
+    padding: 16px 32px; border-radius: var(--radius-pill);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.2);
+    transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+  }
+  .btn-whatsapp:hover {
+    background: #1ebe58;
+    transform: translateY(-3px);
+    box-shadow: 0 14px 36px rgba(0,0,0,0.25);
+  }
+  .btn-white {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(255,255,255,0.2);
+    color: white; font-weight: 800; font-size: 1rem;
+    padding: 15px 30px; border-radius: var(--radius-pill);
+    border: 2px solid rgba(255,255,255,0.5);
+    transition: background var(--transition);
+  }
+  .btn-white:hover { background: rgba(255,255,255,0.3); }
+
+  .contacto-info {
+    margin-top: 40px;
+    display: flex; gap: 32px; justify-content: center; flex-wrap: wrap;
+  }
+  .info-chip {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.15);
+    color: white; font-weight: 700; font-size: 0.9rem;
+    padding: 10px 20px; border-radius: var(--radius-pill);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--marron);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 24px;
+    font-size: 0.82rem; font-weight: 600;
+  }
+  footer strong { color: var(--rosa-claro); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    #inicio {
+      grid-template-columns: 1fr;
+      text-align: center;
+      padding: 60px 24px 50px;
+      min-height: auto;
+    }
+    .hero-text { order: 2; }
+    .hero-visual { order: 1; }
+    .hero-sub { margin-left: auto; margin-right: auto; }
+    .hero-btns { justify-content: center; }
+    .nav-links { display: none; }
+    .steps-row::before { display: none; }
+    .hero-blob { width: 260px; height: 260px; }
+    .hero-bunny { font-size: 7rem; }
+  }  /* ── GALERÍA MOBILE: colapsar ── */
+  @media (max-width: 768px) {
+    .gallery-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .gallery-card.mobile-hidden {
+      display: none;
+    }
+    .gallery-grid.expanded .gallery-card.mobile-hidden {
+      display: block;
+      animation: fadeInCard 0.35s ease forwards;
+    }
+    @keyframes fadeInCard {
+      from { opacity: 0; transform: scale(0.92); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+  }
+
+  /* Botón "Ver todas" — solo visible en mobile */
+  .gallery-toggle-wrap {
+    display: none;
+  }
+  @media (max-width: 768px) {
+    .gallery-toggle-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 24px;
+    }
+  }
+  .btn-gallery-toggle {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: white;
+    color: var(--rosa-deep); font-weight: 800; font-size: 0.95rem;
+    font-family: var(--font-body);
+    padding: 13px 28px; border-radius: var(--radius-pill);
+    border: 2.5px solid var(--rosa);
+    box-shadow: 0 4px 16px var(--sombra);
+    cursor: pointer;
+    transition: background var(--transition), color var(--transition), transform var(--transition);
+  }
+  .btn-gallery-toggle:hover {
+    background: var(--rosa-claro);
+    transform: translateY(-2px);
+  }
+  .btn-gallery-toggle .toggle-icon {
+    display: inline-block;
+    transition: transform 0.3s ease;
+  }
+  .btn-gallery-toggle.open .toggle-icon {
+    transform: rotate(180deg);
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <img src="assets/logo.png" alt="Logo" style="width:38px;height:38px;object-fit:contain;border-radius:50%;background:var(--rosa-claro);padding:2px;">
+    Rosé Cakes
+  </div>
+  <ul class="nav-links">
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#sabores">Sabores</a></li>
+    <li><a href="#tamanos">Tamaños</a></li>
+    <li><a href="#como-pedir">Cómo pedir</a></li>
+    <li><a href="#contacto" class="nav-cta">Pedir ahora</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="inicio">
+  <div class="floaties">
+    <span class="floatie" style="top:20%;left:8%;animation-delay:0s">💫</span>
+    <span class="floatie" style="top:60%;left:5%;animation-delay:1.2s">🎂</span>
+    <span class="floatie" style="top:30%;right:8%;animation-delay:0.6s">✨</span>
+    <span class="floatie" style="top:75%;right:12%;animation-delay:1.8s">🌸</span>
+  </div>
+  <div class="hero-text">
+    <div class="hero-eyebrow">🐰 Tortas artesanales · Dagua</div>
+    <h1 class="hero-title">
+      Tortas hechas<br><em>con amor</em>
+    </h1>
+    <p class="hero-sub">
+      Cada torta es única, preparada a mano especialmente para tu celebración. Sabores irresistibles, decoraciones personalizadas y entrega con una sonrisa. 🎉
+    </p>
+    <div class="hero-btns">
+      <a href="#contacto" class="btn-primary">
+        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.116 1.524 5.847L.057 23.716a.5.5 0 00.637.612l5.995-1.99A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.924 0-3.73-.502-5.29-1.38l-.38-.217-3.932 1.305 1.245-3.826-.235-.374A9.956 9.956 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        Hacer un pedido
+      </a>
+      <a href="#galeria" class="btn-secondary">
+        Ver tortas 🎂
+      </a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-blob">
+      <img src="assets/logo.png" alt="Conejita con torta" style="width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 24px rgba(196,80,112,0.18));">
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section id="galeria">
+  <div class="section-header reveal">
+    <div class="section-tag">📸 Nuestros trabajos</div>
+    <h2 class="section-title">Galería de tortas</h2>
+    <p class="section-sub">Cada torta es hecha a mano con ingredientes frescos. Toca cualquier foto para verla en detalle.</p>
+  </div>
+  <div class="gallery-grid">
+    <!-- Las imágenes se cargan desde la carpeta tortas_final -->
+    <div class="gallery-card reveal"><img src="/assets/tortas_final/torta_01.jpg" alt="Torta corazón rosada" loading="lazy"></div>
+    <div class="gallery-card reveal"><img src="/assets/tortas_final/torta_02.jpg" alt="Torta piña y coco" loading="lazy"></div>
+    <div class="gallery-card reveal"><img src="/assets/tortas_final/torta_03.jpg" alt="Torta rosada mariposas" loading="lazy"></div>
+    <div class="gallery-card reveal"><img src="/assets/tortas_final/torta_04.jpg" alt="Torta graduación" loading="lazy"></div>
+    <div class="gallery-card reveal"><img src="/assets/tortas_final/torta_05.jpg" alt="Torta vainilla confeti" loading="lazy"></div>
+    <!-- <div class="gallery-card reveal"><img src="/assets/tortas_final/torta_06.jpg" alt="Torta gender reveal" loading="lazy"></div> -->
+    <!-- <div class="gallery-card reveal"><img src="/assets/tortas_final/torta_07.jpg" alt="Torta cumpleaños Sandra" loading="lazy"></div> -->
+    <div class="gallery-card reveal"><img src="/assets/tortas_final/torta_08.jpg" alt="Torta azul verde" loading="lazy"></div>
+    <div class="gallery-card reveal"><img src="/assets/tortas_final/torta_09.jpg" alt="Torta noche estrellada" loading="lazy"></div>
+    <div class="gallery-card reveal"><img src="/assets/tortas_final/torta_10.jpg" alt="Torta corazones" loading="lazy"></div>
+    <div class="gallery-card reveal"><img src="/assets/tortas_final/torta_11.jpg" alt="Torta elegante" loading="lazy"></div>
+    <div class="gallery-card reveal"><img src="/assets/tortas_final/torta_12.jpg" alt="Torta corazón lila" loading="lazy"></div>
+    <div class="gallery-card reveal"><img src="/assets/tortas_final/torta_13.jpg" alt="Torta flores rosadas" loading="lazy"></div>
+    <div class="gallery-card reveal"><img src="/assets/tortas_final/torta_14.jpg" alt="Torta frutas" loading="lazy"></div>
+    <div class="gallery-card reveal"><img src="/assets/tortas_final/torta_15.jpg" alt="Torta Oreo" loading="lazy"></div>
+    <div class="gallery-card reveal"><img src="/assets/tortas_final/torta_16.jpg" alt="Torta fresa" loading="lazy"></div>
+    <div class="gallery-card reveal"><img src="/assets/tortas_final/torta_17.jpg" alt="Torta rosas rosadas" loading="lazy"></div>
+    <div class="gallery-card reveal"><img src="/assets/tortas_final/torta_18.jpg" alt="Torta corazón 18" loading="lazy"></div>
+    <div class="gallery-card reveal"><img src="/assets/tortas_final/torta_19.jpg" alt="Torta piña con coco" loading="lazy"></div>
+    <div class="gallery-card reveal"><img src="/assets/tortas_final/torta_20.jpg" alt="Torta maracuyá" loading="lazy"></div>
+    <div class="gallery-card reveal"><img src="/assets/tortas_final/torta_21.jpg" alt="Torta arequipe" loading="lazy"></div>
+  </div>
+
+  <!-- Botón solo visible en mobile -->
+  <div class="gallery-toggle-wrap">
+    <button class="btn-gallery-toggle" id="galleryToggle">
+      <span class="toggle-label">Ver todas las tortas</span>
+      <span class="toggle-icon">▼</span>
+    </button>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lbClose">✕</button>
+  <img src="" id="lbImg" alt="">
+</div>
+
+<!-- SABORES -->
+<section id="sabores">
+  <div class="section-header reveal">
+    <div class="section-tag">🍓 Nuestros sabores</div>
+    <h2 class="section-title">¿De qué la quieres?</h2>
+    <p class="section-sub">Todos los sabores se pueden combinar con rellenos y decoraciones personalizadas. Los precios son desde el tamaño pequeño.</p>
+  </div>
+  <div class="flavors-grid">
+    <div class="flavor-card reveal">
+      <div class="flavor-emoji">🍓</div>
+      <div class="flavor-name">Fresa con crema</div>
+      <div class="flavor-desc">Bizcocho esponjoso con crema chantilly y fresas naturales frescas</div>
+      <span class="flavor-price">Desde $25.000</span>
+    </div>
+    <div class="flavor-card reveal">
+      <div class="flavor-emoji">🍪</div>
+      <div class="flavor-name">Oreo</div>
+      <div class="flavor-desc">Crema de vainilla con galletas Oreo trituradas y enteras por encima</div>
+      <span class="flavor-price">Desde $25.000</span>
+    </div>
+    <div class="flavor-card reveal">
+      <div class="flavor-emoji">🍍</div>
+      <div class="flavor-name">Piña con coco</div>
+      <div class="flavor-desc">Refrescante combinación tropical con piña en almíbar y coco rallado</div>
+      <span class="flavor-price">Desde $25.000</span>
+    </div>
+    <div class="flavor-card reveal">
+      <div class="flavor-emoji">🌿</div>
+      <div class="flavor-name">Maracuyá</div>
+      <div class="flavor-desc">Crema chantilly con cobertura de maracuyá natural, ácido y delicioso</div>
+      <span class="flavor-price">Desde $25.000</span>
+    </div>
+    <div class="flavor-card reveal">
+      <div class="flavor-emoji">🍮</div>
+      <div class="flavor-name">Arequipe</div>
+      <div class="flavor-desc">Bizcocho húmedo con relleno de arequipe y toques de arequipe</div>
+      <span class="flavor-price">Desde $25.000</span>
+    </div>
+    <div class="flavor-card reveal">
+      <div class="flavor-emoji">🍫</div>
+      <div class="flavor-name">Chocolate</div>
+      <div class="flavor-desc">Húmeda torta de chocolate con ganache y decoración al gusto</div>
+      <span class="flavor-price">Desde $25.000</span>
+    </div>
+    <div class="flavor-card reveal">
+      <div class="flavor-emoji">🍷</div>
+      <div class="flavor-name">Vainilla, Chocolate, Piña, Envinada</div>
+      <div class="flavor-desc">Tortas artesanales frescas, ideales para disfrutar sin necesidad de refrigeración</div>
+      <span class="flavor-price">Desde $30.000</span>
+    </div>
+    <div class="flavor-card reveal">
+      <div class="flavor-emoji">✨</div>
+      <div class="flavor-name">Sabor a tu gusto</div>
+      <div class="flavor-desc">¿Tienes un sabor especial en mente? Cuéntanos y lo hacemos realidad</div>
+      <span class="flavor-price">Consultar precio</span>
+    </div>
+  </div>
+  <p class="price-note reveal">💬 Los precios exactos se confirman según el tamaño, el sabor y decoración. Escríbenos para un presupuesto sin compromiso.</p>
+</section>
+
+<!-- TAMAÑOS -->
+<section id="tamanos">
+  <div class="section-header reveal">
+    <div class="section-tag">📏 Tamaños disponibles</div>
+    <h2 class="section-title">¿Para cuántas personas?</h2>
+    <p class="section-sub">Elige el tamaño que mejor se adapte a tu celebración.</p>
+  </div>
+  <div class="sizes-grid">
+    <div class="size-card reveal">
+      <div class="size-icon">🧁</div>
+      <div class="size-name">Mini</div>
+      <div class="size-cm">10 cm diámetro</div>
+      <div class="size-people">2 – 4 personas</div>
+      <div class="size-people-note">Perfecta para celebraciones íntimas</div>
+    </div>
+    <div class="size-card reveal">
+      <div class="size-icon">🧁</div>
+      <div class="size-name">1/8</div>
+      <div class="size-cm">13 cm diámetro</div>
+      <div class="size-people">4 – 6 personas</div>
+      <div class="size-people-note">Perfecta para celebraciones íntimas mas grandes</div>
+    </div>
+    <div class="size-card reveal">
+      <div class="size-icon">🎂</div>
+      <div class="size-name">1/4</div>
+      <div class="size-cm">16 cm diámetro</div>
+      <div class="size-people">6 – 8 personas</div>
+      <div class="size-people-note">Ideal para cumpleaños familiar</div>
+    </div>
+    <div class="size-card popular reveal">
+      <div class="size-badge">⭐ Más pedida</div>
+      <div class="size-icon">🎉</div>
+      <div class="size-name">1/2</div>
+      <div class="size-cm">20 cm diámetro</div>
+      <div class="size-people">16 – 18 personas</div>
+      <div class="size-people-note">Para reuniones y fiestas</div>
+    </div>
+    <div class="size-card reveal">
+      <div class="size-icon">👑</div>
+      <div class="size-name">1L</div>
+      <div class="size-cm">27 cm</div>
+      <div class="size-people">30 personas</div>
+      <div class="size-people-note">Eventos grandes, bodas, grados</div>
+    </div>
+  </div>
+</section>
+
+<!-- CÓMO PEDIR -->
+<section id="como-pedir">
+  <div class="section-header reveal">
+    <div class="section-tag">📋 Proceso</div>
+    <h2 class="section-title">¿Cómo hacer tu pedido?</h2>
+    <p class="section-sub">Sencillo, rápido y con confirmación por WhatsApp.</p>
+  </div>
+  <div class="steps-row">
+    <div class="step reveal">
+      <div class="step-num">1</div>
+      <div class="step-icon">💬</div>
+      <div class="step-title">Escríbenos</div>
+      <div class="step-desc">Envíanos un mensaje por WhatsApp indicando la fecha de tu evento y cuántas personas serán.</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">2</div>
+      <div class="step-icon">🎨</div>
+      <div class="step-title">Elige tu torta</div>
+      <div class="step-desc">Escoge el sabor, tamaño y decoración. Podemos guiarte con ideas según tu ocasión.</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">3</div>
+      <div class="step-icon">💳</div>
+      <div class="step-title">Confirma tu pedido</div>
+      <div class="step-desc">Se solicita un anticipo para reservar tu fecha. El resto se paga al momento de la entrega.</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">4</div>
+      <div class="step-icon">🎁</div>
+      <div class="step-title">Recoge tu torta</div>
+      <div class="step-desc">Tu torta estará lista y refrigerada para que la recojas en el día y hora acordados. ¡Listo!</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <h2 class="contacto-title reveal">¿Lista para pedir?</h2>
+  <p class="contacto-sub reveal">
+    Escríbenos por WhatsApp y con gusto te asesoramos para crear la torta perfecta para tu celebración. 🎉
+  </p>
+  <div class="contacto-btns reveal">
+    <a href="https://wa.me/573008687259?text=Hola%2C%20me%20gustar%C3%ADa%20pedir%20una%20torta%20🎂" class="btn-whatsapp" target="_blank" rel="noopener">
+      <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.116 1.524 5.847L.057 23.716a.5.5 0 00.637.612l5.995-1.99A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.924 0-3.73-.502-5.29-1.38l-.38-.217-3.932 1.305 1.245-3.826-.235-.374A9.956 9.956 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      Escribir por WhatsApp
+    </a>
+    <a href="tel:+573008687259" class="btn-white">
+      📞 300 868 7259
+    </a>
+  </div>
+  <div class="contacto-info reveal">
+    <div class="info-chip">📍 Palmar - Dagua, Valle del Cauca</div>
+    <div class="info-chip">🕐 Pedidos con 2 días de anticipación</div>
+    <div class="info-chip">🚗 Solo recogida en tienda</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <img src="assets/logo.png" alt="" style="height:28px;vertical-align:middle;margin-right:6px;opacity:0.85;filter:brightness(0) invert(1);"> Hecho con ❤ · <strong>Rosé Cakes</strong> · Palmar - Dagua, Colombia · 300 868 7259
+</footer>
+
+<script>
+  // ── Scroll reveal ──
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 60);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => obs.observe(el));
+
+  // ── Galería mobile: mostrar solo 4, botón "Ver todas" ──
+  const galleryCards = document.querySelectorAll('.gallery-card');
+  const galleryGrid  = document.querySelector('.gallery-grid');
+  const toggleBtn    = document.getElementById('galleryToggle');
+  const toggleLabel  = toggleBtn.querySelector('.toggle-label');
+
+  // Marcar las tarjetas a partir de la 5ª como ocultas en mobile
+  galleryCards.forEach((card, i) => {
+    if (i >= 4) card.classList.add('mobile-hidden');
+  });
+
+  let expanded = false;
+  toggleBtn.addEventListener('click', () => {
+    expanded = !expanded;
+    galleryGrid.classList.toggle('expanded', expanded);
+    toggleBtn.classList.toggle('open', expanded);
+    toggleLabel.textContent = expanded ? 'Ver menos' : 'Ver todas las tortas';
+
+    // Si se colapsa, hacer scroll suave de vuelta al inicio de la galería
+    if (!expanded) {
+      document.getElementById('galeria').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // Activar reveal en las tarjetas recién visibles
+    if (expanded) {
+      document.querySelectorAll('.gallery-card.mobile-hidden').forEach(card => {
+        setTimeout(() => card.querySelector('img') && obs.observe(card), 50);
+      });
+    }
+  });
+
+  // ── Lightbox ──
+  const lb    = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  document.querySelectorAll('.gallery-card img').forEach(img => {
+    img.addEventListener('click', () => {
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+  function closeLb() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+</script>
+</body>
+</html>
